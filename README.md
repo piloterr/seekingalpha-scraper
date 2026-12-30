@@ -1,22 +1,22 @@
 <p align="center">
-  <a href="https://www.piloterr.com"><img src="images/banner.png" alt="Seeking Alpha Scraper API by Piloterr – scrape Seeking Alpha data as JSON" width="100%"></a>
+  <a href="https://www.piloterr.com?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=seekingalpha-scraper"><img src="images/banner.png" alt="Seeking Alpha Scraper API by Piloterr – scrape Seeking Alpha data as JSON" width="100%"></a>
 </p>
 
 # Seeking Alpha Scraper API
 
-[![Discord](https://img.shields.io/badge/Discord-Join%20the%20community-5865F2?logo=discord&logoColor=white)](https://discord.gg/CFj3ph8aHU) [![Get API key](https://img.shields.io/badge/Piloterr-Get%20a%20free%20API%20key-111827)](https://app.piloterr.com) [![API docs](https://img.shields.io/badge/Docs-OpenAPI-0EA5E9)](https://app.piloterr.com/openapi) [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+[![Discord](https://img.shields.io/badge/Discord-Join%20the%20community-5865F2?logo=discord&logoColor=white)](https://discord.gg/CFj3ph8aHU) [![Get API key](https://img.shields.io/badge/Piloterr-Get%20a%20free%20API%20key-111827)](https://app.piloterr.com/register?utm_source=github&utm_medium=referral&utm_campaign=seekingalpha-scraper) [![API docs](https://img.shields.io/badge/Docs-OpenAPI-0EA5E9)](https://app.piloterr.com/openapi) [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
 The **Piloterr Seeking Alpha Scraper API** lets you extract public data from Seeking Alpha as **clean, structured JSON** — no proxies, headless browsers or HTML parsing to maintain. Endpoints available in production:
 
-- **Seeking Alpha Article API** — Read one Seeking Alpha story: headline, byline, timestamps, and paragraphs.
-- **Seeking Alpha Search API** — List Seeking Alpha stories from the front page or a keyword.
+- **Seeking Alpha Article API** — Get the headline, summary, author, publication date and text of a Seeking Alpha market news story from its URL, as structured JSON.
+- **Seeking Alpha Search API** — List the latest stories of the Seeking Alpha market news page, optionally filtered by keyword, with their titles and URLs.
 
 Use it for media monitoring, news aggregation, sentiment analysis, market intelligence or grounding LLM answers with fresh articles.
 
 | Endpoint | Path | Credits | What you get |
 |---|---|---|---|
-| [Seeking Alpha Article API](#seeking-alpha-article-api) | `/v2/seekingalpha/article` | 100 | Read one Seeking Alpha story |
-| [Seeking Alpha Search API](#seeking-alpha-search-api) | `/v2/seekingalpha/search` | 100 | List Seeking Alpha stories from the front page or a keyword. |
+| [Seeking Alpha Article API](#seeking-alpha-article-api) | `/v2/seekingalpha/article` | 100 | Get the headline, summary, author, publication date and text of a Seeking Alpha market news story from its URL, as structured JSON. |
+| [Seeking Alpha Search API](#seeking-alpha-search-api) | `/v2/seekingalpha/search` | 100 | List the latest stories of the Seeking Alpha market news page, optionally filtered by keyword, with their titles and URLs. |
 
 ## Table of contents
 
@@ -33,7 +33,7 @@ Use it for media monitoring, news aggregation, sentiment analysis, market intell
 
 ## How it works
 
-1. **Create a free Piloterr account** and copy your API key from the [dashboard](https://app.piloterr.com).
+1. **Create a free Piloterr account** and copy your API key from the [dashboard](https://app.piloterr.com/register?utm_source=github&utm_medium=referral&utm_campaign=seekingalpha-scraper).
 2. **Send a `GET` (or `POST`) request** to `https://api.piloterr.com/v2/...` with the header `x-api-key: YOUR_API_KEY`.
 3. **Receive structured JSON** — Piloterr handles rendering, proxies, retries and parsing.
 
@@ -47,7 +47,7 @@ pip install requests        # Python
 
 ## Seeking Alpha Article API
 
-Read one Seeking Alpha story: headline, byline, timestamps, and paragraphs.
+Get the headline, summary, author, publication date and text of a Seeking Alpha market news story from its URL, as structured JSON.
 
 `GET | POST https://api.piloterr.com/v2/seekingalpha/article` · **100 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
@@ -55,7 +55,7 @@ Read one Seeking Alpha story: headline, byline, timestamps, and paragraphs.
 
 | Parameter | Type | Required | Description |
 |---|---|---|---|
-| `query` | string | ✅ | Seeking Alpha article URL. |
+| `query` | string | ✅ | URL of a story on seekingalpha.com, or its path starting with a slash. |
 
 ### Python example
 
@@ -139,16 +139,16 @@ Example response from the API reference, abridged — real values depend on the 
 
 | Field | Type | Description |
 |---|---|---|
-| `url` | string |  |
-| `title` | string |  |
-| `authors` | string[] |  |
-| `paragraphs` | string[] |  |
-| `description` | string |  |
-| `published_at` | string |  |
+| `url` | string | URL of the story that was read. |
+| `title` | string | Headline of the story. |
+| `authors` | string[] | Author names. |
+| `paragraphs` | string[] | Page text in reading order, one string per paragraph. |
+| `description` | string | Short summary published with the page. |
+| `published_at` | string | Publication date and time, ISO 8601. |
 
 ## Seeking Alpha Search API
 
-List Seeking Alpha stories from the front page or a keyword.
+List the latest stories of the Seeking Alpha market news page, optionally filtered by keyword, with their titles and URLs.
 
 `GET | POST https://api.piloterr.com/v2/seekingalpha/search` · **100 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
@@ -156,8 +156,8 @@ List Seeking Alpha stories from the front page or a keyword.
 
 | Parameter | Type | Required | Description |
 |---|---|---|---|
-| `query` | string | — | Keyword, a Seeking Alpha URL, or empty for the front page. |
-| `page` | number | — | Page number. Starts at 1. |
+| `query` | string | — | Keyword matched against the market news page titles, a URL on seekingalpha.com, or empty for the market news page. |
+| `page` | number | — | Page of 20 results, starting at 1. |
 
 ### Python example
 
@@ -249,10 +249,10 @@ Example response from the API reference, abridged — real values depend on the 
 
 | Field | Type | Description |
 |---|---|---|
-| `results[]` | object[] |  |
+| `results[]` | object[] | Stories found: title, url and, when the card has one, image_url. |
 | `results[].url` | string |  |
 | `results[].title` | string |  |
-| `pagination` | object |  |
+| `pagination` | object | page, per_page (results returned), total_results, total_pages and next (null). |
 | `pagination.next` | null |  |
 | `pagination.page` | integer |  |
 | `pagination.per_page` | integer |  |
@@ -286,7 +286,7 @@ Ready-to-run examples live in the [`examples/`](examples) folder. Each one reads
 - **No infrastructure** — no proxies, headless browsers or CAPTCHA solving to run yourself.
 - **Structured JSON** — stable, documented fields instead of brittle HTML selectors.
 - **Pay per request** — transparent credit cost per endpoint, failed requests are retried for you.
-- **One API key, hundreds of sources** — Seeking Alpha plus many other e-commerce, search and company data endpoints in the [Piloterr library](https://www.piloterr.com/library).
+- **One API key, hundreds of sources** — Seeking Alpha plus many other e-commerce, search and company data endpoints in the [Piloterr library](https://www.piloterr.com/library?utm_source=github&utm_medium=referral&utm_campaign=seekingalpha-scraper).
 - **Any language** — plain HTTPS + JSON, with examples for Python, TypeScript, cURL, PHP, C#, Go, Java, Ruby and Node.js.
 - **Run it over a list** — [Piloterr Dataflow](https://github.com/piloterr/dataflow) calls this API for every row of a CSV or a list, once or on a schedule, and returns the results as a file, an alert or a webhook.
 
@@ -302,7 +302,7 @@ No. Piloterr handles rendering, proxy rotation and retries on its side. You only
 
 ### How much does a request cost?
 
-Credits per call: `/v2/seekingalpha/article` **100**, `/v2/seekingalpha/search` **100**. See the [Piloterr website](https://www.piloterr.com) for plans.
+Credits per call: `/v2/seekingalpha/article` **100**, `/v2/seekingalpha/search` **100**. See the [Piloterr website](https://www.piloterr.com?utm_source=github&utm_medium=referral&utm_campaign=seekingalpha-scraper) for plans.
 
 ### What data does the Seeking Alpha API return?
 
@@ -345,20 +345,20 @@ Use Piloterr from your own language with a typed client:
 ## Support
 
 - 💬 Join the [Piloterr Discord](https://discord.gg/CFj3ph8aHU) to ask questions and share what you build.
-- 📚 Browse the [API reference (OpenAPI)](https://app.piloterr.com/openapi) and the [Piloterr library](https://www.piloterr.com/library).
-- 🔑 [Get your API key](https://app.piloterr.com).
+- 📚 Browse the [API reference (OpenAPI)](https://app.piloterr.com/openapi) and the [Piloterr library](https://www.piloterr.com/library?utm_source=github&utm_medium=referral&utm_campaign=seekingalpha-scraper).
+- 🔑 [Get your API key](https://app.piloterr.com/register?utm_source=github&utm_medium=referral&utm_campaign=seekingalpha-scraper).
 
 ---
 
 <p align="center">
-  <a href="https://www.piloterr.com">
+  <a href="https://www.piloterr.com?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=seekingalpha-scraper">
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="images/logo-dark.svg">
       <img src="images/logo.svg" alt="Piloterr" height="32">
     </picture>
   </a>
   <br>
-  <sub>Built by <a href="https://www.piloterr.com">Piloterr</a> — web scraping APIs for e-commerce, search, real estate and more, one API key.</sub>
+  <sub>Built by <a href="https://www.piloterr.com?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=seekingalpha-scraper">Piloterr</a> — web scraping APIs for e-commerce, search, real estate and more, one API key.</sub>
 </p>
 
 <sub>Seeking Alpha is a trademark of its respective owner. This repository is not affiliated with or endorsed by Seeking Alpha. Examples are released under the MIT license.</sub>
